@@ -73,13 +73,14 @@ h2.s{font-size:26px;margin-top:44px}.s+p{color:var(--soft);margin-top:6px;max-wi
 .compact summary{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 16px;cursor:pointer;font-size:15px;font-weight:600;list-style:none}.compact summary::-webkit-details-marker{display:none}.compact summary:hover{background:var(--panel)}
 .compact summary i{flex:none;width:22px;height:22px;border:2px solid currentColor;border-radius:50%;font:700 14px/18px Georgia,serif;text-align:center}
 #list.table{display:block;margin-top:16px;overflow:auto;max-height:80vh;border:1px solid var(--line);border-radius:6px}
-#list table{border-collapse:separate;border-spacing:0;min-width:1320px;width:100%;font-size:15px;line-height:1.35}
+#list table{border-collapse:separate;border-spacing:0;min-width:1200px;width:100%;font-size:15px;line-height:1.35}
 #list th,#list td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
 #list th{position:sticky;top:0;z-index:1;background:#13242e;color:#fff;font-weight:600;vertical-align:bottom}
 #list th button{border:0;background:none;color:inherit;font-weight:600;padding:4px 0;min-height:28px;text-align:left;text-decoration:underline;text-underline-offset:3px}
 #list th[aria-sort] button::after{content:" \25BE";text-decoration:none}
 #list tbody tr:hover{background:var(--panel)}
-#list th:nth-child(5){min-width:210px}#list th:nth-child(10){min-width:170px}#list .n{text-align:right;white-space:nowrap}#list td.d{white-space:nowrap}
+#list th:nth-child(6){min-width:150px}#list th:nth-child(11){min-width:130px}#list td .tag{margin-left:0}
+.gs{display:inline-block;padding:4px 10px;border-radius:5px;background:var(--per);color:#fff;font-size:14px;font-weight:600;white-space:nowrap;text-decoration:none}.gs:hover{text-decoration:underline}.rB .gs{background:var(--biz)}#list .n{text-align:right;white-space:nowrap}#list td.d{white-space:nowrap}
 .pill{display:inline-block;border-radius:4px;padding:1px 8px;font-size:14px;font-weight:600;color:#fff;white-space:nowrap}.pill+.pill{margin-top:3px}
 </style>
 <main><section><div id="head" aria-live="polite"></div><div id="list" class="grid"></div></section></main>
@@ -118,6 +119,7 @@ const cl=o=>o.p||'N',lab=o=>({P:'Personal',B:'Business',A:'Both'})[o.p]||'Type n
 const whoT=o=>({P:'Personal cards',B:'Business cards',A:'Personal and business cards'})[o.p]||'Not listed';
 const pill=o=>o.p?[...(o.p==='A'?'PB':o.p)].map(x=>`<span class="pill w${x}">${x==='P'?'Personal':'Business'}</span>`).join(' '):'Not listed';
 const ends=o=>esc(day(o.e))+(o.e&&o.e<today?' <span class="tag">ended</span>':o.e&&o.e<=W?' <span class="tag">this week</span>':'');
+const endS=o=>o.e?o.e.slice(5,7)+'/'+o.e.slice(8)+'/'+o.e.slice(0,4)+(o.e<today?'<br><span class="tag">ended</span>':o.e<=W?'<br><span class="tag">this week</span>':''):'Check account';
 const back=o=>o.b?m(o.b*o.x)+(o.x>1?' total':''):'';
 const top=o=>{const p=pc(o);return `<div class="top"><div><b>${esc(o.m)}</b><small>${lab(o)}</small></div><h3>${esc(o.i)}</h3></div>
 <div class="nums"><div><p>You get</p><p class="big y" style="font-size:24px">${back(o)||esc(o.t)}</p></div><div class="fee"><p>Spend</p><p class="big" style="font-size:20px">${o.s?m(o.s):'Any'}</p>${p?`<small>${Math.round(p*100)}% back</small>`:''}</div></div>`};
@@ -127,8 +129,8 @@ const card=o=>`<article class="${cl(o)}">${top(o)}
 const gob=o=>goA(o,`Find this offer at ${esc(o.i)}`,'go');
 const mini=o=>`<article class="${cl(o)}">${top(o)}
 <dl class="more">${row('The offer',esc(o.t))}</dl>${gob(o)}<details><summary aria-label="Details for ${esc(o.m)}, ${esc(o.i)}"><i aria-hidden="true">i</i>Details</summary><dl class="more">${row('Ends',ends(o))}${row('Personal or business',whoT(o))}${row('Category',esc(o.c))}${row('Good to know',esc(o.n))}</dl>${src(o)}</details></article>`;
-const HD=[['Card issuer'],['Personal/ Business'],['Store','m'],['Category'],['The offer'],['Spend','l','n'],['You get back','b','n'],['% back','p','n'],['Ends','e'],['Good to know'],['Get the offer'],['Source']];
-const table=r=>`<table><thead><tr>${HD.map(([t,k,n])=>`<th scope="col"${n?' class="n"':''}${k===st.s?` aria-sort="${k==='b'||k==='p'?'descending':'ascending'}"`:''}>${k?`<button data-s="${k}">${t}</button>`:t}</th>`).join('')}</tr></thead><tbody>${r.map(o=>{const p=pc(o);return `<tr><td>${esc(o.i)}</td><td>${pill(o)}</td><td><b>${esc(o.m)}</b></td><td>${esc(o.c)}</td><td>${esc(o.t)}</td><td class="n">${o.s?m(o.s):''}</td><td class="n"><b>${back(o)}</b></td><td class="n">${p?Math.round(p*100)+'%':''}</td><td class="d">${ends(o)}</td><td>${esc(o.n)}</td><td>${goA(o,'Open '+esc(o.i))}</td><td><a href="${esc(o.u)}" target="_blank" rel="noopener">${esc(site(o.u))}</a></td></tr>`}).join('')}</tbody></table>`;
+const HD=[['Card issuer'],['Personal/ Business'],['Store','m'],['Get the offer'],['Category'],['The offer'],['Spend','l','n'],['You get back','b','n'],['% back','p','n'],['Ends','e'],['Good to know'],['Source']];
+const table=r=>`<table><thead><tr>${HD.map(([t,k,n])=>`<th scope="col"${n?' class="n"':''}${k===st.s?` aria-sort="${k==='b'||k==='p'?'descending':'ascending'}"`:''}>${k?`<button data-s="${k}">${t}</button>`:t}</th>`).join('')}</tr></thead><tbody>${r.map(o=>{const p=pc(o);return `<tr${o.p==="B"?' class="rB"':""}><td>${esc(o.i)}</td><td>${pill(o)}</td><td><b>${esc(o.m)}</b></td><td>${goA(o,'Find offer','gs')}</td><td>${esc(o.c)}</td><td>${esc(o.t)}</td><td class="n">${o.s?m(o.s):''}</td><td class="n"><b>${back(o)}</b></td><td class="n">${p?Math.round(p*100)+'%':''}</td><td class="d">${endS(o)}</td><td>${esc(o.n)}</td><td><a href="${esc(o.u)}" target="_blank" rel="noopener">${esc(site(o.u))}</a></td></tr>`}).join('')}</tbody></table>`;
 const K={b:(a,b)=>(b.b||0)*b.x-(a.b||0)*a.x,p:(a,b)=>(pc(b)??-1)-(pc(a)??-1),l:(a,b)=>(a.s??1e9)-(b.s??1e9),e:(a,b)=>(a.e||'9').localeCompare(b.e||'9'),m:()=>0};
 const op=(v,t,n)=>`<option value="${v}">${esc(t)} (${n})</option>`;
 function draw(){
